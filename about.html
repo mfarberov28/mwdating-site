@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<!-- source: github.com/mfarberov28/mwdating-site -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Marina — MW Consulting — Private, Intentional Dating Coaching for High Achievers</title>
+<meta name="description" content="MW Consulting is private, bespoke coaching in the art of intentional dating — for accomplished people who have built everything except the relationship they actually want. By application only.">
+<meta name="theme-color" content="#1C2A21">
+<link rel="canonical" href="https://mwdating.com/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<!-- Social preview -->
+<meta property="og:title" content="MW Consulting — The Art of Intentional Dating">
+<meta property="og:description" content="Private, bespoke coaching for accomplished people ready to approach love with the same intention they brought to everything else.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mwdating.com/">
+<meta property="og:image" content="https://mwdating.com/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mwdating.com/images/og-card.jpg">
+
+<!-- Structured data for search engines & AI assistants -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "MW Consulting",
+  "url": "https://mwdating.com/",
+  "image": "https://mwdating.com/images/og-card.jpg",
+  "description": "Private, bespoke dating consulting for accomplished singles — the 4-P Method. Based in Miami, working worldwide.",
+  "areaServed": "Worldwide",
+  "address": {"@type": "PostalAddress", "addressLocality": "Miami", "addressRegion": "FL", "addressCountry": "US"},
+  "founder": {"@type": "Person", "name": "Marina Stepensky", "jobTitle": "Dating Consultant"},
+  "sameAs": ["https://www.instagram.com/mwconsulting_group/"],
+  "priceRange": "$$$"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What does a dating consultant actually do — and how is this different from matchmaking?", "acceptedAnswer": {"@type": "Answer", "text": "A matchmaker finds you people. MW Consulting changes what happens when you meet them — working on the pattern that keeps producing the same ending with different people. Matchmaking treats the symptom; this treats the mechanism."}},
+    {"@type": "Question", "name": "How much does a dating consultant cost at MW Consulting?", "acceptedAnswer": {"@type": "Answer", "text": "The Clarity Session — 60 minutes one-on-one plus a written Partner Blueprint — is $497. The signature 90-day program, The Last First Date, is by application after that session."}},
+    {"@type": "Question", "name": "Is this therapy?", "acceptedAnswer": {"@type": "Answer", "text": "No. Therapy looks backward to heal; this work looks forward to build. For clinical concerns, MW Consulting refers clients to licensed therapists."}},
+    {"@type": "Question", "name": "Who is MW Consulting for?", "acceptedAnswer": {"@type": "Answer", "text": "Accomplished singles, roughly ages 32 to 70, who have built successful careers and lives but keep repeating the same dating pattern."}},
+    {"@type": "Question", "name": "Does Marina only work with clients in Miami?", "acceptedAnswer": {"@type": "Answer", "text": "MW Consulting is based in Miami and works worldwide over video."}},
+    {"@type": "Question", "name": "Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the free 2-minute Pattern Finder quiz at mwdating.com. You receive a personal written read on your answers, then decide whether to book the Clarity Session."}}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Three.js (WebGL) via import map -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+:root{
+  --ink:#141E18;          /* near-black green */
+  --green:#1C2A21;        /* deep forest */
+  --green-2:#26382C;
+  --green-3:#2d4234;
+  --gold:#BC9A5F;
+  --gold-soft:#D4BB8C;
+  --gold-bright:#E9D4A6;
+  --cream:#F2EEE7;
+  --cream-2:#ECE6DB;
+  --charcoal:#2B2B2B;
+  --charcoal-soft:#5a5650;
+  --line:rgba(38,56,44,.12);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:var(--ink);color:var(--charcoal);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* film grain over everything */
+body::after{
+  content:'';position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ PRELOADER ============ */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.load-mono{font-family:'Fraunces',serif;font-weight:400;font-size:46px;letter-spacing:.18em;color:var(--gold-soft);padding-left:.18em;
+  background:linear-gradient(120deg,var(--gold) 20%,var(--gold-bright) 50%,var(--gold) 80%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200% auto;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.load-bar{width:140px;height:1.5px;background:rgba(212,187,140,.18);overflow:hidden;border-radius:2px}
+.load-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);animation:slide 1.3s var(--ease) infinite}
+@keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+.load-tag{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--charcoal-soft)}
+
+/* ============ 3D CANVAS BACKGROUND ============ */
+#scene{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(1100px 720px at 72% 30%,rgba(188,154,95,.16),transparent 60%),
+    radial-gradient(900px 900px at 18% 80%,rgba(45,66,52,.55),transparent 65%),
+    linear-gradient(160deg,#1f2e24 0%,#16211a 55%,#101813 100%);
+}
+#scene canvas{display:block}
+.scene-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 240px 60px rgba(10,16,12,.7);
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,16,12,.55) 100%)}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s var(--ease),box-shadow .5s,border-color .5s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(242,238,231,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line);box-shadow:0 8px 30px -20px rgba(0,0,0,.5)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:20px 44px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .logo-mark{height:38px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(188,154,95,.25))}
+.brand small{font-family:'Hanken Grotesk';font-weight:600;font-size:11px;letter-spacing:.36em;color:rgba(242,238,231,.78);text-transform:uppercase;transition:color .5s;padding-bottom:2px}
+nav.solid .brand small{color:var(--charcoal)}
+.links{display:flex;align-items:center;gap:34px}
+.links a:not(.pill){position:relative;text-decoration:none;color:rgba(242,238,231,.82);font-size:14px;font-weight:500;letter-spacing:.01em;transition:color .4s}
+nav.solid .links a:not(.pill){color:var(--charcoal)}
+.links a:not(.pill)::after{content:'';position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.links a:not(.pill):hover::after{width:100%}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink)!important;padding:11px 22px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:transform .3s var(--ease),box-shadow .35s,background .3s}
+.pill:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(188,154,95,.7)}
+
+/* ============ HERO ============ */
+.hero{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 90px}
+.hero .wrap{width:100%}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.hero-portrait{position:relative;justify-self:end}
+.hp-frame{position:relative;width:min(430px,40vw);aspect-ratio:4/5;border-radius:215px 215px 26px 26px;overflow:hidden;
+  border:1px solid rgba(188,154,95,.5);
+  box-shadow:0 50px 90px -34px rgba(0,0,0,.78), inset 0 0 0 1px rgba(242,238,231,.05);
+  animation:floaty 7.5s ease-in-out infinite}
+.hp-frame img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block}
+.hp-frame .ph-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:120px;color:rgba(212,187,140,.5);background:linear-gradient(160deg,#2d4234,#16211a)}
+.hero-portrait::after{content:'';position:absolute;right:-20px;bottom:-20px;z-index:-1;
+  width:min(430px,40vw);aspect-ratio:4/5;border:1px solid rgba(188,154,95,.32);border-radius:215px 215px 26px 26px}
+.hp-tag{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:4;white-space:nowrap;
+  display:flex;align-items:center;gap:11px;padding:11px 22px;border-radius:100px;
+  background:rgba(18,26,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(188,154,95,.42);box-shadow:0 22px 46px -22px rgba(0,0,0,.85)}
+.hp-tag b{font-family:'Fraunces',serif;font-weight:500;font-size:15px;color:var(--cream)}
+.hp-tag span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@media(prefers-reduced-motion:reduce){.hp-frame{animation:none}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:30px}
+.hero-eyebrow .rule{width:42px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(46px,7.4vw,108px);line-height:.98;letter-spacing:-.02em;color:var(--cream);max-width:13ch}
+.hero h1 em{font-style:italic;font-weight:400;
+  background:linear-gradient(110deg,var(--gold) 10%,var(--gold-bright) 45%,var(--gold) 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:shine 5s linear infinite}
+.hero .lede{margin-top:32px;font-size:clamp(16px,1.5vw,19px);line-height:1.62;color:rgba(242,238,231,.78);max-width:34em}
+.hero .lede b{color:var(--cream);font-weight:600}
+.cta-row{margin-top:42px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'Hanken Grotesk';font-size:15px;font-weight:600;letter-spacing:.01em;padding:17px 32px;border-radius:100px;text-decoration:none;transition:transform .3s var(--ease),box-shadow .4s,background .3s}
+.btn:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 22px 44px -18px rgba(188,154,95,.75)}
+.btn svg{transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(242,238,231,.28)}
+.btn.ghost:hover{background:rgba(242,238,231,.08);border-color:var(--gold);box-shadow:none}
+.text-link{color:rgba(242,238,231,.9);font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.text-link span{border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.text-link em{font-style:normal;color:var(--gold)}
+.hero-meta{margin-top:58px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero-meta .n{font-family:'Fraunces',serif;font-size:23px;color:var(--gold-soft);font-weight:500;line-height:1}
+.hero-meta .l{font-size:12.5px;color:rgba(242,238,231,.6);margin-top:7px;letter-spacing:.02em}
+.hero-meta .sep{width:1px;height:40px;background:rgba(242,238,231,.16)}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(242,238,231,.55);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue .mouse{width:22px;height:34px;border:1px solid rgba(242,238,231,.4);border-radius:14px;position:relative}
+.scroll-cue .mouse i{position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--gold);transform:translateX(-50%);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,11px)}}
+
+/* ============ CONTENT SHELL (opaque, scrolls over canvas) ============ */
+.shell{position:relative;z-index:5;background:var(--cream)}
+.shell::before{content:'';position:absolute;left:0;right:0;top:-1px;height:120px;transform:translateY(-100%);
+  background:linear-gradient(to top,var(--cream),transparent);pointer-events:none}
+.sec{padding:120px 0}
+.sec-head{max-width:740px;margin:0 auto 64px;text-align:center}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';width:26px;height:1px;background:var(--gold);opacity:.55}
+.sec h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(33px,4.6vw,58px);line-height:1.05;letter-spacing:-.015em;color:var(--charcoal)}
+.sec h2 em{font-style:italic;color:var(--green)}
+.sec-sub{margin-top:22px;font-size:17.5px;line-height:1.64;color:var(--charcoal-soft)}
+
+/* ============ MANIFESTO (dark band, reveals the 3D) ============ */
+.manifesto{position:relative;z-index:5;background:transparent;padding:140px 0;text-align:center;color:var(--cream)}
+.manifesto .wrap{max-width:920px}
+.manifesto .sec-eyebrow{color:var(--gold-soft)}
+.manifesto .sec-eyebrow::before,.manifesto .sec-eyebrow::after{background:var(--gold-soft)}
+.manifesto h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(30px,4.4vw,56px);line-height:1.12;letter-spacing:-.01em;color:var(--cream)}
+.manifesto h2 em{font-style:italic;
+  background:linear-gradient(110deg,var(--gold) 10%,var(--gold-bright) 50%,var(--gold) 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.manifesto p{margin:30px auto 0;max-width:40em;font-size:18px;line-height:1.7;color:rgba(242,238,231,.8)}
+.manifesto p b{color:var(--gold-soft);font-weight:600}
+
+/* ============ TILT CARDS ============ */
+.tilt{transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s,border-color .5s;will-change:transform}
+.tilt .layer{transform:translateZ(34px)}
+
+/* WHO IT'S FOR */
+.qualify{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.qcol{background:#fff;border:1px solid var(--line);border-radius:22px;padding:42px 38px;box-shadow:0 30px 60px -45px rgba(38,56,44,.55)}
+.qcol.no{background:var(--cream-2);border-style:dashed;border-color:rgba(43,43,43,.18);box-shadow:none}
+.qcol h3{font-family:'Fraunces',serif;font-weight:500;font-size:22px;margin-bottom:24px;color:var(--charcoal);display:flex;align-items:center;gap:12px}
+.qcol.no h3{color:var(--charcoal-soft)}
+.qcol ul{list-style:none}
+.qcol li{display:flex;gap:15px;padding:15px 0;font-size:16px;line-height:1.5;border-bottom:1px solid rgba(38,56,44,.08)}
+.qcol li:last-child{border-bottom:none}
+.mk{flex:0 0 23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mk.yes{background:var(--green)}
+.mk.nope{background:transparent;border:1.5px solid rgba(43,43,43,.25)}
+.qcol.no li{color:var(--charcoal-soft)}
+
+/* 4-P METHOD */
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mcard{position:relative;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:34px 28px 30px;box-shadow:0 26px 50px -42px rgba(38,56,44,.6)}
+.mcard .pl{font-family:'Fraunces',serif;font-size:54px;font-weight:500;line-height:.9;color:var(--gold);margin-bottom:14px}
+.mcard h3{font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--charcoal);margin-bottom:11px}
+.mcard p{font-size:14.5px;line-height:1.58;color:var(--charcoal-soft)}
+.method-note{text-align:center;margin-top:30px;font-size:15px;color:var(--charcoal-soft);font-style:italic;font-family:'Fraunces',serif}
+
+/* CLIENT RESULTS */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{position:relative;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:34px 30px 28px;box-shadow:0 26px 50px -42px rgba(38,56,44,.6);display:flex;flex-direction:column}
+.tcard .qm{font-family:'Fraunces',serif;font-size:62px;line-height:.5;color:var(--gold);opacity:.45;height:26px;display:block}
+.tcard blockquote{font-size:16px;line-height:1.62;color:var(--charcoal);margin:10px 0 24px;flex:1}
+.tcard .attr{border-top:1px solid rgba(38,56,44,.1);padding-top:16px;display:flex;flex-direction:column;gap:3px}
+.tcard .attr b{font-family:'Fraunces',serif;font-weight:500;font-size:15px;color:var(--charcoal)}
+.tcard .attr span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.tnote{text-align:center;margin-top:28px;font-size:12.5px;letter-spacing:.04em;color:var(--charcoal-soft)}
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line);padding:6px 0}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;font-family:'Fraunces',serif;font-size:19px;font-weight:500;color:var(--green)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-family:'Hanken Grotesk',sans-serif;font-size:22px;font-weight:400;color:var(--gold);flex:0 0 auto;transition:transform .25s ease}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{margin:0 4px 22px;max-width:680px;font-size:15.5px;line-height:1.75;color:var(--charcoal)}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+
+/* PROGRAM */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.phase{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:38px 32px;box-shadow:0 28px 56px -44px rgba(38,56,44,.6)}
+.phase .ph{font-family:'Fraunces',serif;font-size:13px;letter-spacing:.16em;color:var(--gold);margin-bottom:18px}
+.phase h3{font-family:'Fraunces',serif;font-weight:500;font-size:25px;color:var(--charcoal);margin-bottom:14px}
+.phase p{font-size:15px;line-height:1.62;color:var(--charcoal-soft)}
+.phase p em{font-style:italic;color:var(--green);font-weight:500}
+.included{margin-top:30px;position:relative;overflow:hidden;background:linear-gradient(155deg,#2d4234,#16211a);border-radius:26px;padding:58px 60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;box-shadow:0 50px 90px -50px rgba(22,33,26,.9)}
+.included .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px 280px at 12% 0%,rgba(188,154,95,.22),transparent 60%)}
+.included h3{position:relative;font-family:'Fraunces',serif;font-weight:300;font-size:31px;color:var(--cream);line-height:1.16}
+.included h3 em{font-style:italic;color:var(--gold-soft)}
+.included .apply{position:relative;margin-top:22px;font-size:14.5px;line-height:1.62;color:rgba(242,238,231,.72)}
+.included .apply b{color:var(--gold-soft);font-weight:600}
+.included ul{position:relative;list-style:none}
+.included li{display:flex;gap:14px;padding:14px 0;font-size:15.5px;color:var(--cream);border-bottom:1px solid rgba(242,238,231,.13)}
+.included li:last-child{border-bottom:none}
+.included .tick{flex:0 0 21px;height:21px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;margin-top:2px}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.about-photos{position:relative;height:560px}
+.ph-frame{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(38,56,44,.6);background:linear-gradient(160deg,#2d4234,#16211a)}
+.ph-frame img{width:100%;height:100%;object-fit:cover}
+.ph-frame .ph-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:80px;color:rgba(212,187,140,.5);letter-spacing:.1em}
+.ph-1{width:100%;height:100%;top:0;left:0;z-index:2;border:1px solid rgba(212,187,140,.25)}
+.ph-badge{position:absolute;right:4%;top:6%;z-index:4;background:rgba(242,238,231,.94);backdrop-filter:blur(6px);border:1px solid rgba(188,154,95,.4);border-radius:14px;padding:13px 17px;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);font-size:12px}
+.ph-badge .pin{font-family:'Fraunces',serif;font-style:italic;color:var(--green);font-size:15px}
+.ph-badge .sub{color:var(--charcoal-soft);margin-top:2px;letter-spacing:.02em}
+.about h2{text-align:left;margin:0}
+.about .sec-eyebrow{margin-bottom:20px}
+.about p{font-size:16.5px;line-height:1.7;color:var(--charcoal-soft);margin-top:18px}
+.about p b{color:var(--charcoal);font-weight:600}
+.sig{margin-top:30px;display:flex;align-items:center;gap:18px}
+.sig img{height:58px;width:auto;opacity:.9}
+.sig .sig-fallback{font-family:'Fraunces',serif;font-style:italic;font-size:30px;color:var(--gold);letter-spacing:.02em}
+.sig .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal-soft);border-left:1px solid var(--line);padding-left:18px}
+
+/* TESTIMONIAL */
+.quote{text-align:center;max-width:880px;margin:0 auto}
+.quote .mark{font-family:'Fraunces',serif;font-size:80px;color:var(--gold);line-height:0;height:42px;display:block}
+.quote blockquote{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(25px,3.3vw,40px);line-height:1.38;color:var(--charcoal);letter-spacing:-.01em}
+.quote blockquote em{font-style:italic;color:var(--green)}
+.quote .who{font-size:14px;letter-spacing:.06em;color:var(--charcoal-soft)}
+.quote .who b{color:var(--charcoal);font-weight:600}
+.promise-eyebrow{display:inline-flex;margin-bottom:26px}
+.promise-sign{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.promise-sign img{height:64px;width:auto;opacity:.92}
+.promise-sign .sig-fallback{font-family:'Fraunces',serif;font-style:italic;font-size:32px;color:var(--gold)}
+.cred-strip{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+.cred-strip span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--charcoal-soft)}
+.cred-strip i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+
+/* FINAL CTA */
+.finale{position:relative;z-index:5;padding:0 0 120px;background:var(--cream)}
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(150deg,#2d4234,#141e18);border-radius:32px;padding:96px 60px;text-align:center}
+.cta-band .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 360px at 50% -5%,rgba(188,154,95,.26),transparent 62%)}
+.cta-band .rings-deco{position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+  radial-gradient(circle at 50% 50%,transparent 0,transparent calc(36% - 1px),rgba(212,187,140,.14) 36%,transparent calc(36% + 1px)),
+  radial-gradient(circle at 50% 50%,transparent 0,transparent calc(50% - 1px),rgba(212,187,140,.09) 50%,transparent calc(50% + 1px))}
+.cta-band h2{position:relative;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(32px,4.4vw,56px);color:var(--cream);line-height:1.08}
+.cta-band h2 em{font-style:italic;color:var(--gold-soft)}
+.cta-band p{position:relative;margin:22px auto 40px;max-width:34em;font-size:17.5px;line-height:1.64;color:rgba(242,238,231,.8)}
+.cta-band .btn{position:relative}
+.cta-band .sub-link{position:relative;display:block;margin-top:20px;font-size:14px;color:rgba(242,238,231,.7);text-decoration:none}
+.cta-band .sub-link:hover{color:var(--gold-soft)}
+
+/* BRAND BAND */
+.brand-band{padding:30px 0 110px;text-align:center;background:var(--cream)}
+.brand-band img{width:auto;height:200px;max-width:80%;margin:0 auto;object-fit:contain;
+  filter:drop-shadow(0 24px 50px rgba(38,56,44,.14))}
+@media(max-width:560px){.brand-band img{height:150px}}
+
+/* FOOTER */
+footer{position:relative;z-index:5;background:var(--ink);color:rgba(242,238,231,.7);padding:64px 0 56px}
+.foot-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.foot-brand .foot-logo{height:44px;width:auto;margin-bottom:14px;filter:drop-shadow(0 2px 8px rgba(188,154,95,.3))}
+.foot-brand .mono{font-family:'Fraunces',serif;font-size:22px;letter-spacing:.1em;color:var(--cream);display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.foot-brand .tag{margin-top:12px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft)}
+.foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+.foot-col h4{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px}
+.foot-col a{display:block;text-decoration:none;color:rgba(242,238,231,.72);font-size:14.5px;margin:9px 0;transition:color .3s}
+.foot-col a:hover{color:var(--gold-soft)}
+.foot-bottom{margin-top:48px;padding-top:26px;border-top:1px solid rgba(242,238,231,.12);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12.5px;color:rgba(242,238,231,.5)}
+.foot-bottom .disc{max-width:46em}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .wrap{padding:0 24px}.nav-inner{padding:18px 24px}
+  .links a:not(.pill){display:none}
+  .method{grid-template-columns:1fr 1fr}
+  .phases{grid-template-columns:1fr}
+  .included{grid-template-columns:1fr;padding:40px 30px;gap:32px}
+  .qualify{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:40px}
+  .about-photos{height:440px;max-width:440px;margin:0 auto}
+  .about h2{text-align:center}.about .sec-eyebrow{display:inline-flex}
+  .cta-band{padding:64px 26px}
+  .hero-grid{grid-template-columns:1fr;gap:54px;justify-items:start}
+  .hero-portrait{justify-self:center;margin-top:6px}
+  .hp-frame,.hero-portrait::after{width:min(330px,72vw)}
+}
+@media(max-width:560px){
+  .method{grid-template-columns:1fr}
+  .hero-meta{gap:22px}.hero-meta .sep{display:none}
+  .sec{padding:90px 0}
+  .foot-cols{gap:36px}
+  .hp-frame,.hero-portrait::after{width:min(280px,80vw)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html#top">
+      <img class="logo-mark" src="images/mw-logo.png" alt="MW Consulting">
+      <small>Consulting</small>
+    </a>
+    <div class="links">
+      <a href="index.html#approach">Approach</a>
+      <a href="index.html#method">The Method</a>
+      <a href="index.html#program">The Program</a>
+      <a href="about.html">About</a>
+      <a href="index.html#start" class="pill">Find Your Pattern
+        <svg width="14" height="11" viewBox="0 0 18 14" fill="none"><path d="M1 7h15M11 1l5 6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+<style>
+.story{max-width:760px;margin:0 auto}
+.story h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(38px,5.4vw,68px);line-height:1.05;letter-spacing:-.015em;color:var(--charcoal);margin:0 0 34px}
+.story h1 em{color:var(--gold);font-style:italic}
+.story h3{font-family:'Fraunces',serif;font-weight:400;font-size:28px;color:var(--charcoal);margin:52px 0 14px}
+.story p{font-size:18.5px;line-height:1.75;color:#3a3a3a;margin:0 0 18px}
+.story .lead{font-size:21px}
+.story .portrait{width:200px;height:200px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:36px}
+.story ul.p4{list-style:none;padding:0;margin:10px 0 0} .story ul.p4 li{padding:12px 0;border-bottom:1px solid rgba(43,43,43,.12);font-size:18px}
+.story ul.p4 b{font-family:'Fraunces',serif;font-weight:500;color:var(--gold)}
+.story .cta{display:inline-block;margin-top:26px;background:var(--green,#26382C);color:#F2EEE7;padding:18px 34px;border-radius:999px;text-decoration:none;font-weight:600;letter-spacing:.04em}
+.reveal{opacity:1;transform:none}
+</style>
+<main class="sec" style="padding-top:170px;background:var(--cream-2)">
+ <div class="wrap"><article class="story">
+  <img class="portrait" src="images/marina-headshot.jpg" alt="Marina, founder of MW Consulting">
+  <div class="sec-eyebrow">About Marina</div>
+  <h1>I didn't expect to fall in love again. <em>I designed it.</em></h1>
+  <p class="lead">I'm Marina. I'm 53, and I was married for 32 years.</p>
+  <p>The last 12 of those years weren't happy — for either of us. When the marriage ended, I didn't feel finished. I felt the opposite: I was still young, and I could still have a real relationship.</p>
+  <h3>What I got wrong first</h3>
+  <p>After my divorce, I didn't want anyone. I wanted to be by myself, and for a few months I truly enjoyed it. When I felt ready, I started dating — nothing serious, just to see who I'd meet and to have a good time.</p>
+  <p>That's where I made the mistake I now see almost everyone make: I jumped into dating without stopping to look at my past, understand my patterns, or get clear on what I actually wanted.</p>
+  <h3>The turning point</h3>
+  <p>After dating different people, I realized it simply wasn't for me. I didn't want variety. I wanted one person I'd be genuinely happy with. So I stopped dating on autopilot and started thinking about how to find that person — deliberately, the same way I'd approach any important goal.</p>
+  <p>It worked. Today I'm in a long-term relationship, soon to be married, and happier than I've been in many years.</p>
+  <h3>Why I coach</h3>
+  <p>I watch friends I love — and so many people who talk to me on a regular basis — repeat the same dating mistakes over and over. These are accomplished people. They've built impressive lives. They're confident at work, with money, in every room they walk into.</p>
+  <p>But in love and relationships, that confidence disappears. They're not sure what to do or how to approach it. They don't know how to analyze what they're really looking for — or where to even begin.</p>
+  <p>That's the gap I help close. What I figured out for myself isn't luck, and it isn't only for me. It's a process, and it works for anyone willing to look honestly at their pattern.</p>
+  <h3>How I work</h3>
+  <p>My approach, The 4-P Method™, moves through four pieces:</p>
+  <ul class="p4"><li><b>Presence</b> — who you are when you walk into the room</li><li><b>Picture</b> — who you actually want</li><li><b>Presentation</b> — how you show up</li><li><b>Progression</b> — how a connection becomes a relationship</li></ul>
+  <h3>Start here</h3>
+  <p>Take my free 2-Minute Dating Diagnosis, and I'll send you a personal read on the pattern that's been holding you back.</p>
+  <a class="cta" href="https://tally.so/r/QK8kYl">Take the 2-minute quiz →</a>
+ </article></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img class="foot-logo" loading="lazy" src="images/mw-logo.png" alt="MW Consulting">
+        <div class="mono">MW Consulting</div>
+        <div class="tag">Intentional Dating · Miami</div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="index.html#approach">The Premise</a>
+          <a href="index.html#method">The 4-P Method</a>
+          <a href="index.html#program">The Last First Date</a>
+          <a href="index.html#results">The Patterns</a>
+          <a href="index.html#about">About Marina</a>
+          <a href="#faq">Questions, Answered</a>
+        </div>
+        <div class="foot-col">
+          <h4>Begin</h4>
+          <a href="https://tally.so/r/QK8kYl">2-Minute Pattern Finder</a>
+          <a href="https://buy.stripe.com/cNi8wR2UqgFW7a474xao800">Book a Clarity Session</a>
+          <a href="https://www.instagram.com/mwconsulting_group/" rel="me">Instagram — @mwconsulting_group</a>
+          <a href="mailto:marina@mwdating.com">marina@mwdating.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="disc">This is coaching, not therapy. For clinical concerns, please consult a licensed therapist. © 2026 MW Consulting. All rights reserved.</div>
+      <div>Strategy · Connection · Transformation</div>
+    </div>
+  </div>
+</footer><script>const nav=document.getElementById('nav');nav.classList.add('solid');</script>
+</body></html>
